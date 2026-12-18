@@ -45,7 +45,7 @@ Examples:
 
 - **Guitar** — 6 strings, 24 frets. Tunings: Standard (E A D G B E), Drop D (D A D G B E), DADGAD (D A D G A D), Open G (D G D G B D).
 - **Guitar (7-string)** — 7 strings, 24 frets. Tunings: Standard (B E A D G B E).
-- **Bass** — 4 strings, 24 frets. Tunings: Standard (E A D G), Drop D (D A D G), 5-string (B E A D G), 6-string (B E A D G C).
+- **Bass** — 4-6 strings, 24 frets. Tunings: Standard (E A D G), Drop D (D A D G), 5-string (B E A D G), 6-string (B E A D G C).
 - **Ukulele** — 4 strings, 15 frets. Tunings: Standard (G C E A), Baritone (D G B E).
 - **Mandolin** — 4 strings, 20 frets. Tunings: Standard (G D A E).
 - **Banjo (5-string)** — 5 strings, 22 frets. Tunings: Open G (G D G B D), Double C (G C G C D).

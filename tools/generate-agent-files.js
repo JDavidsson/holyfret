@@ -36,13 +36,12 @@ const today = new Date().toISOString().slice(0, 10);
 const instruments = Object.entries(INSTRUMENTS).map(([name, inst]) => {
     const tunings = Object.entries(inst.tunings).map(([tName, midi]) => ({
         name: tName,
-        strings: midi.length,
+        stringCount: midi.length,
         midi,
         notes: midi.map(midiToNote),
     }));
     return {
         name,
-        strings: tunings[0].strings,
         frets: inst.frets,
         ...(inst.clef ? { clef: inst.clef } : {}),
         tunings,
@@ -161,7 +160,10 @@ for (const inst of instruments) {
     const tun = inst.tunings
         .map((t) => t.name + ' (' + t.notes.join(' ') + ')')
         .join(', ');
-    L.push('- **' + inst.name + '** — ' + inst.strings + ' strings, ' +
+    const counts = inst.tunings.map((t) => t.stringCount);
+    const lo = Math.min(...counts), hi = Math.max(...counts);
+    const strDesc = (lo === hi ? lo : lo + '-' + hi) + ' strings';
+    L.push('- **' + inst.name + '** — ' + strDesc + ', ' +
         inst.frets + ' frets. Tunings: ' + tun + '.');
 }
 L.push('');

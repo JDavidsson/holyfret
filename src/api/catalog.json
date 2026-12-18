@@ -80,13 +80,12 @@
   "instruments": [
     {
       "name": "Guitar",
-      "strings": 6,
       "frets": 24,
       "clef": "treble-8",
       "tunings": [
         {
           "name": "Standard",
-          "strings": 6,
+          "stringCount": 6,
           "midi": [
             40,
             45,
@@ -106,7 +105,7 @@
         },
         {
           "name": "Drop D",
-          "strings": 6,
+          "stringCount": 6,
           "midi": [
             38,
             45,
@@ -126,7 +125,7 @@
         },
         {
           "name": "DADGAD",
-          "strings": 6,
+          "stringCount": 6,
           "midi": [
             38,
             45,
@@ -146,7 +145,7 @@
         },
         {
           "name": "Open G",
-          "strings": 6,
+          "stringCount": 6,
           "midi": [
             38,
             43,
@@ -168,13 +167,12 @@
     },
     {
       "name": "Guitar (7-string)",
-      "strings": 7,
       "frets": 24,
       "clef": "treble-8",
       "tunings": [
         {
           "name": "Standard",
-          "strings": 7,
+          "stringCount": 7,
           "midi": [
             35,
             40,
@@ -198,13 +196,12 @@
     },
     {
       "name": "Bass",
-      "strings": 4,
       "frets": 24,
       "clef": "bass-8",
       "tunings": [
         {
           "name": "Standard",
-          "strings": 4,
+          "stringCount": 4,
           "midi": [
             28,
             33,
@@ -220,7 +217,7 @@
         },
         {
           "name": "Drop D",
-          "strings": 4,
+          "stringCount": 4,
           "midi": [
             26,
             33,
@@ -236,7 +233,7 @@
         },
         {
           "name": "5-string",
-          "strings": 5,
+          "stringCount": 5,
           "midi": [
             23,
             28,
@@ -254,7 +251,7 @@
         },
         {
           "name": "6-string",
-          "strings": 6,
+          "stringCount": 6,
           "midi": [
             23,
             28,
@@ -276,12 +273,11 @@
     },
     {
       "name": "Ukulele",
-      "strings": 4,
       "frets": 15,
       "tunings": [
         {
           "name": "Standard",
-          "strings": 4,
+          "stringCount": 4,
           "midi": [
             67,
             60,
@@ -297,7 +293,7 @@
         },
         {
           "name": "Baritone",
-          "strings": 4,
+          "stringCount": 4,
           "midi": [
             50,
             55,
@@ -315,12 +311,11 @@
     },
     {
       "name": "Mandolin",
-      "strings": 4,
       "frets": 20,
       "tunings": [
         {
           "name": "Standard",
-          "strings": 4,
+          "stringCount": 4,
           "midi": [
             55,
             62,
@@ -338,12 +333,11 @@
     },
     {
       "name": "Banjo (5-string)",
-      "strings": 5,
       "frets": 22,
       "tunings": [
         {
           "name": "Open G",
-          "strings": 5,
+          "stringCount": 5,
           "midi": [
             67,
             50,
@@ -361,7 +355,7 @@
         },
         {
           "name": "Double C",
-          "strings": 5,
+          "stringCount": 5,
           "midi": [
             67,
             48,
@@ -381,12 +375,11 @@
     },
     {
       "name": "Banjo (tenor)",
-      "strings": 4,
       "frets": 19,
       "tunings": [
         {
           "name": "Standard",
-          "strings": 4,
+          "stringCount": 4,
           "midi": [
             48,
             55,
@@ -402,7 +395,7 @@
         },
         {
           "name": "Irish",
-          "strings": 4,
+          "stringCount": 4,
           "midi": [
             43,
             50,
@@ -420,12 +413,11 @@
     },
     {
       "name": "Bouzouki (Irish)",
-      "strings": 4,
       "frets": 22,
       "tunings": [
         {
           "name": "GDAD",
-          "strings": 4,
+          "stringCount": 4,
           "midi": [
             43,
             50,
@@ -441,7 +433,7 @@
         },
         {
           "name": "GDAE",
-          "strings": 4,
+          "stringCount": 4,
           "midi": [
             43,
             50,
@@ -459,13 +451,12 @@
     },
     {
       "name": "Dobro",
-      "strings": 6,
       "frets": 19,
       "clef": "treble-8",
       "tunings": [
         {
           "name": "Open G",
-          "strings": 6,
+          "stringCount": 6,
           "midi": [
             55,
             59,
@@ -487,13 +478,12 @@
     },
     {
       "name": "Baritone guitar",
-      "strings": 6,
       "frets": 24,
       "clef": "treble-8",
       "tunings": [
         {
           "name": "Standard",
-          "strings": 6,
+          "stringCount": 6,
           "midi": [
             35,
             40,
@@ -515,13 +505,12 @@
     },
     {
       "name": "Lap steel",
-      "strings": 6,
       "frets": 24,
       "clef": "treble-8",
       "tunings": [
         {
           "name": "C6",
-          "strings": 6,
+          "stringCount": 6,
           "midi": [
             48,
             52,
@@ -541,7 +530,7 @@
         },
         {
           "name": "Open E",
-          "strings": 6,
+          "stringCount": 6,
           "midi": [
             40,
             47,
