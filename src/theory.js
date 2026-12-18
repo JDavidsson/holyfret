@@ -251,3 +251,15 @@ const CHORDS = new Map([
     ['maj9#5',   ['1', '3', '#5', '7', '2']],
     ['maj11',    ['1', '3', '5', '7', '2', '4']],
 ]);
+
+/* Make this pure-theory module reusable from Node (build scripts generate
+ * llms.txt / the JSON catalog from the same source of truth the app uses).
+ * In the browser `module` is undefined, so this block is skipped and the
+ * names above stay ordinary globals. */
+if (typeof module !== 'undefined' && typeof module.exports !== 'undefined') {
+    module.exports = {
+        FLAT_KEYS, SHARP_KEYS, INTERVAL_NAMES,
+        keyIndex, intervalAt, noteAt, buildNeck,
+        SCALES, CHORDS,
+    };
+}

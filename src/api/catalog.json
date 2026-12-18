@@ -1,0 +1,2229 @@
+{
+  "name": "holyfret",
+  "url": "https://holyfret.com/",
+  "description": "See any scale, chord or interval across the fretboard of many string instruments (guitar, bass, ukulele, mandolin, banjo and more). Free, no sign-up. Every view has a shareable URL.",
+  "version": 1,
+  "generated": "2026-12-18",
+  "urlScheme": {
+    "base": "https://holyfret.com/index.html",
+    "note": "Append query parameters to the base to open an exact fretboard. URL-encode spaces (e.g. \"Minor pentatonic\" -> \"Minor%20pentatonic\"). Use either \"scale\" or \"chord\", not both.",
+    "params": {
+      "instrument": "Instrument name from instruments[].name (default: Guitar).",
+      "tuning": "A tuning name from that instrument's tunings[].name (default: its first tuning).",
+      "key": "Root note. Flats: C Db D Eb E F Gb G Ab A Bb B. Add sharps=1 to spell with sharps: C C# D D# E F F# G G# A A# B.",
+      "scale": "A scale name from scales[].name.",
+      "chord": "A chord name from chords[].name.",
+      "mode": "Label style: intervals | notes | both (default: intervals).",
+      "frets": "Number of frets, 3-36 (default: the instrument's own count).",
+      "lefty": "1 for a left-handed board.",
+      "sheet": "1 to also show standard notation."
+    },
+    "examples": [
+      {
+        "description": "C major scale on guitar",
+        "url": "https://holyfret.com/index.html?instrument=Guitar&tuning=Standard&key=C&scale=Major"
+      },
+      {
+        "description": "A minor pentatonic on bass",
+        "url": "https://holyfret.com/index.html?instrument=Bass&tuning=Standard&key=A&scale=Minor%20pentatonic"
+      },
+      {
+        "description": "D7 chord on ukulele",
+        "url": "https://holyfret.com/index.html?instrument=Ukulele&tuning=Standard&key=D&chord=7"
+      }
+    ]
+  },
+  "intervalNames": [
+    "1",
+    "b9",
+    "2",
+    "b3",
+    "3",
+    "4",
+    "#11",
+    "5",
+    "#5",
+    "6",
+    "b7",
+    "7"
+  ],
+  "keys": {
+    "flat": [
+      "C",
+      "Db",
+      "D",
+      "Eb",
+      "E",
+      "F",
+      "Gb",
+      "G",
+      "Ab",
+      "A",
+      "Bb",
+      "B"
+    ],
+    "sharp": [
+      "C",
+      "C#",
+      "D",
+      "D#",
+      "E",
+      "F",
+      "F#",
+      "G",
+      "G#",
+      "A",
+      "A#",
+      "B"
+    ]
+  },
+  "instruments": [
+    {
+      "name": "Guitar",
+      "strings": 6,
+      "frets": 24,
+      "clef": "treble-8",
+      "tunings": [
+        {
+          "name": "Standard",
+          "strings": 6,
+          "midi": [
+            40,
+            45,
+            50,
+            55,
+            59,
+            64
+          ],
+          "notes": [
+            "E",
+            "A",
+            "D",
+            "G",
+            "B",
+            "E"
+          ]
+        },
+        {
+          "name": "Drop D",
+          "strings": 6,
+          "midi": [
+            38,
+            45,
+            50,
+            55,
+            59,
+            64
+          ],
+          "notes": [
+            "D",
+            "A",
+            "D",
+            "G",
+            "B",
+            "E"
+          ]
+        },
+        {
+          "name": "DADGAD",
+          "strings": 6,
+          "midi": [
+            38,
+            45,
+            50,
+            55,
+            57,
+            62
+          ],
+          "notes": [
+            "D",
+            "A",
+            "D",
+            "G",
+            "A",
+            "D"
+          ]
+        },
+        {
+          "name": "Open G",
+          "strings": 6,
+          "midi": [
+            38,
+            43,
+            50,
+            55,
+            59,
+            62
+          ],
+          "notes": [
+            "D",
+            "G",
+            "D",
+            "G",
+            "B",
+            "D"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Guitar (7-string)",
+      "strings": 7,
+      "frets": 24,
+      "clef": "treble-8",
+      "tunings": [
+        {
+          "name": "Standard",
+          "strings": 7,
+          "midi": [
+            35,
+            40,
+            45,
+            50,
+            55,
+            59,
+            64
+          ],
+          "notes": [
+            "B",
+            "E",
+            "A",
+            "D",
+            "G",
+            "B",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bass",
+      "strings": 4,
+      "frets": 24,
+      "clef": "bass-8",
+      "tunings": [
+        {
+          "name": "Standard",
+          "strings": 4,
+          "midi": [
+            28,
+            33,
+            38,
+            43
+          ],
+          "notes": [
+            "E",
+            "A",
+            "D",
+            "G"
+          ]
+        },
+        {
+          "name": "Drop D",
+          "strings": 4,
+          "midi": [
+            26,
+            33,
+            38,
+            43
+          ],
+          "notes": [
+            "D",
+            "A",
+            "D",
+            "G"
+          ]
+        },
+        {
+          "name": "5-string",
+          "strings": 5,
+          "midi": [
+            23,
+            28,
+            33,
+            38,
+            43
+          ],
+          "notes": [
+            "B",
+            "E",
+            "A",
+            "D",
+            "G"
+          ]
+        },
+        {
+          "name": "6-string",
+          "strings": 6,
+          "midi": [
+            23,
+            28,
+            33,
+            38,
+            43,
+            48
+          ],
+          "notes": [
+            "B",
+            "E",
+            "A",
+            "D",
+            "G",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ukulele",
+      "strings": 4,
+      "frets": 15,
+      "tunings": [
+        {
+          "name": "Standard",
+          "strings": 4,
+          "midi": [
+            67,
+            60,
+            64,
+            69
+          ],
+          "notes": [
+            "G",
+            "C",
+            "E",
+            "A"
+          ]
+        },
+        {
+          "name": "Baritone",
+          "strings": 4,
+          "midi": [
+            50,
+            55,
+            59,
+            64
+          ],
+          "notes": [
+            "D",
+            "G",
+            "B",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mandolin",
+      "strings": 4,
+      "frets": 20,
+      "tunings": [
+        {
+          "name": "Standard",
+          "strings": 4,
+          "midi": [
+            55,
+            62,
+            69,
+            76
+          ],
+          "notes": [
+            "G",
+            "D",
+            "A",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Banjo (5-string)",
+      "strings": 5,
+      "frets": 22,
+      "tunings": [
+        {
+          "name": "Open G",
+          "strings": 5,
+          "midi": [
+            67,
+            50,
+            55,
+            59,
+            62
+          ],
+          "notes": [
+            "G",
+            "D",
+            "G",
+            "B",
+            "D"
+          ]
+        },
+        {
+          "name": "Double C",
+          "strings": 5,
+          "midi": [
+            67,
+            48,
+            55,
+            60,
+            62
+          ],
+          "notes": [
+            "G",
+            "C",
+            "G",
+            "C",
+            "D"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Banjo (tenor)",
+      "strings": 4,
+      "frets": 19,
+      "tunings": [
+        {
+          "name": "Standard",
+          "strings": 4,
+          "midi": [
+            48,
+            55,
+            62,
+            69
+          ],
+          "notes": [
+            "C",
+            "G",
+            "D",
+            "A"
+          ]
+        },
+        {
+          "name": "Irish",
+          "strings": 4,
+          "midi": [
+            43,
+            50,
+            57,
+            64
+          ],
+          "notes": [
+            "G",
+            "D",
+            "A",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bouzouki (Irish)",
+      "strings": 4,
+      "frets": 22,
+      "tunings": [
+        {
+          "name": "GDAD",
+          "strings": 4,
+          "midi": [
+            43,
+            50,
+            57,
+            62
+          ],
+          "notes": [
+            "G",
+            "D",
+            "A",
+            "D"
+          ]
+        },
+        {
+          "name": "GDAE",
+          "strings": 4,
+          "midi": [
+            43,
+            50,
+            57,
+            64
+          ],
+          "notes": [
+            "G",
+            "D",
+            "A",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dobro",
+      "strings": 6,
+      "frets": 19,
+      "clef": "treble-8",
+      "tunings": [
+        {
+          "name": "Open G",
+          "strings": 6,
+          "midi": [
+            55,
+            59,
+            62,
+            67,
+            71,
+            74
+          ],
+          "notes": [
+            "G",
+            "B",
+            "D",
+            "G",
+            "B",
+            "D"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Baritone guitar",
+      "strings": 6,
+      "frets": 24,
+      "clef": "treble-8",
+      "tunings": [
+        {
+          "name": "Standard",
+          "strings": 6,
+          "midi": [
+            35,
+            40,
+            45,
+            50,
+            54,
+            59
+          ],
+          "notes": [
+            "B",
+            "E",
+            "A",
+            "D",
+            "F#",
+            "B"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lap steel",
+      "strings": 6,
+      "frets": 24,
+      "clef": "treble-8",
+      "tunings": [
+        {
+          "name": "C6",
+          "strings": 6,
+          "midi": [
+            48,
+            52,
+            55,
+            57,
+            60,
+            64
+          ],
+          "notes": [
+            "C",
+            "E",
+            "G",
+            "A",
+            "C",
+            "E"
+          ]
+        },
+        {
+          "name": "Open E",
+          "strings": 6,
+          "midi": [
+            40,
+            47,
+            52,
+            56,
+            59,
+            64
+          ],
+          "notes": [
+            "E",
+            "B",
+            "E",
+            "G#",
+            "B",
+            "E"
+          ]
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "Major",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Natural minor",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "4",
+        "5",
+        "#5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Harmonic minor",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "4",
+        "5",
+        "#5",
+        "7"
+      ]
+    },
+    {
+      "name": "Melodic minor",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Harmonic major",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "#5",
+        "7"
+      ]
+    },
+    {
+      "name": "Double harmonic",
+      "intervals": [
+        "1",
+        "b9",
+        "3",
+        "4",
+        "5",
+        "#5",
+        "7"
+      ]
+    },
+    {
+      "name": "Hungarian minor",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "#11",
+        "5",
+        "#5",
+        "7"
+      ]
+    },
+    {
+      "name": "Hungarian major",
+      "intervals": [
+        "1",
+        "b3",
+        "3",
+        "#11",
+        "5",
+        "6",
+        "b7"
+      ]
+    },
+    {
+      "name": "Neapolitan minor",
+      "intervals": [
+        "1",
+        "b9",
+        "b3",
+        "4",
+        "5",
+        "#5",
+        "7"
+      ]
+    },
+    {
+      "name": "Neapolitan major",
+      "intervals": [
+        "1",
+        "b9",
+        "b3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Dorian",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "4",
+        "5",
+        "6",
+        "b7"
+      ]
+    },
+    {
+      "name": "Phrygian",
+      "intervals": [
+        "1",
+        "b9",
+        "b3",
+        "4",
+        "5",
+        "#5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Lydian",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "#11",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Mixolydian",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "b7"
+      ]
+    },
+    {
+      "name": "Locrian",
+      "intervals": [
+        "1",
+        "b9",
+        "b3",
+        "4",
+        "#11",
+        "#5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Dorian b2",
+      "intervals": [
+        "1",
+        "b9",
+        "b3",
+        "4",
+        "5",
+        "6",
+        "b7"
+      ]
+    },
+    {
+      "name": "Lydian augmented",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "#11",
+        "#5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Lydian dominant",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "#11",
+        "5",
+        "6",
+        "b7"
+      ]
+    },
+    {
+      "name": "Mixolydian b6",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "#5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Locrian #2",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "4",
+        "#11",
+        "#5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Altered",
+      "intervals": [
+        "1",
+        "b9",
+        "b3",
+        "3",
+        "#11",
+        "#5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Locrian nat6",
+      "intervals": [
+        "1",
+        "b9",
+        "b3",
+        "4",
+        "#11",
+        "6",
+        "b7"
+      ]
+    },
+    {
+      "name": "Ionian augmented",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "#5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Dorian #4",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "#11",
+        "5",
+        "6",
+        "b7"
+      ]
+    },
+    {
+      "name": "Phrygian dominant",
+      "intervals": [
+        "1",
+        "b9",
+        "3",
+        "4",
+        "5",
+        "#5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Lydian #2",
+      "intervals": [
+        "1",
+        "b3",
+        "3",
+        "#11",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Ultralocrian",
+      "intervals": [
+        "1",
+        "b9",
+        "b3",
+        "3",
+        "#11",
+        "#5",
+        "6"
+      ]
+    },
+    {
+      "name": "Major pentatonic",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "Minor pentatonic",
+      "intervals": [
+        "1",
+        "b3",
+        "4",
+        "5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Blues",
+      "intervals": [
+        "1",
+        "b3",
+        "4",
+        "#11",
+        "5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Major blues",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "3",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "Egyptian",
+      "intervals": [
+        "1",
+        "2",
+        "4",
+        "5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Dominant pentatonic",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Hirajoshi",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "5",
+        "#5"
+      ]
+    },
+    {
+      "name": "In (Sakura)",
+      "intervals": [
+        "1",
+        "b9",
+        "4",
+        "5",
+        "#5"
+      ]
+    },
+    {
+      "name": "Iwato",
+      "intervals": [
+        "1",
+        "b9",
+        "4",
+        "#11",
+        "b7"
+      ]
+    },
+    {
+      "name": "Insen",
+      "intervals": [
+        "1",
+        "b9",
+        "4",
+        "5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Yo",
+      "intervals": [
+        "1",
+        "2",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "Balinese pelog",
+      "intervals": [
+        "1",
+        "b9",
+        "b3",
+        "5",
+        "#5"
+      ]
+    },
+    {
+      "name": "Bebop dominant",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "b7",
+        "7"
+      ]
+    },
+    {
+      "name": "Bebop major",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "#5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Bebop Dorian",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "3",
+        "4",
+        "5",
+        "6",
+        "b7"
+      ]
+    },
+    {
+      "name": "Bebop melodic minor",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "4",
+        "5",
+        "#5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Dorian b5",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "4",
+        "#11",
+        "6",
+        "b7"
+      ]
+    },
+    {
+      "name": "Phrygian b4",
+      "intervals": [
+        "1",
+        "b9",
+        "b3",
+        "3",
+        "5",
+        "#5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Lydian b3",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "#11",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Mixolydian b2",
+      "intervals": [
+        "1",
+        "b9",
+        "3",
+        "4",
+        "5",
+        "6",
+        "b7"
+      ]
+    },
+    {
+      "name": "Lydian augmented #2",
+      "intervals": [
+        "1",
+        "b3",
+        "3",
+        "#11",
+        "#5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Locrian bb7",
+      "intervals": [
+        "1",
+        "b9",
+        "b3",
+        "4",
+        "#11",
+        "#5",
+        "6"
+      ]
+    },
+    {
+      "name": "Kumoi",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "Man Gong",
+      "intervals": [
+        "1",
+        "b3",
+        "4",
+        "#5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Chinese",
+      "intervals": [
+        "1",
+        "3",
+        "#11",
+        "5",
+        "7"
+      ]
+    },
+    {
+      "name": "Hamsadhwani",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "7"
+      ]
+    },
+    {
+      "name": "Okinawan",
+      "intervals": [
+        "1",
+        "3",
+        "4",
+        "5",
+        "7"
+      ]
+    },
+    {
+      "name": "Hawaiian",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Marva",
+      "intervals": [
+        "1",
+        "b9",
+        "3",
+        "#11",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Purvi",
+      "intervals": [
+        "1",
+        "b9",
+        "3",
+        "#11",
+        "5",
+        "#5",
+        "7"
+      ]
+    },
+    {
+      "name": "Todi",
+      "intervals": [
+        "1",
+        "b9",
+        "b3",
+        "#11",
+        "5",
+        "#5",
+        "7"
+      ]
+    },
+    {
+      "name": "Ichikosucho",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "#11",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Major hexatonic",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "Minor hexatonic",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "4",
+        "5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Bebop harmonic minor",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "4",
+        "5",
+        "#5",
+        "b7",
+        "7"
+      ]
+    },
+    {
+      "name": "Composite blues",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "3",
+        "4",
+        "#11",
+        "5",
+        "6",
+        "b7"
+      ]
+    },
+    {
+      "name": "Lydian minor",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "#11",
+        "5",
+        "#5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Enigmatic minor",
+      "intervals": [
+        "1",
+        "b9",
+        "b3",
+        "#11",
+        "5",
+        "b7",
+        "7"
+      ]
+    },
+    {
+      "name": "Prometheus Neapolitan",
+      "intervals": [
+        "1",
+        "b9",
+        "3",
+        "#11",
+        "6",
+        "b7"
+      ]
+    },
+    {
+      "name": "Messiaen mode 3",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "3",
+        "#11",
+        "5",
+        "#5",
+        "b7",
+        "7"
+      ]
+    },
+    {
+      "name": "Messiaen mode 4",
+      "intervals": [
+        "1",
+        "b9",
+        "2",
+        "4",
+        "#11",
+        "5",
+        "#5",
+        "7"
+      ]
+    },
+    {
+      "name": "Messiaen mode 5",
+      "intervals": [
+        "1",
+        "b9",
+        "4",
+        "#11",
+        "5",
+        "7"
+      ]
+    },
+    {
+      "name": "Messiaen mode 6",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "#11",
+        "#5",
+        "b7",
+        "7"
+      ]
+    },
+    {
+      "name": "Messiaen mode 7",
+      "intervals": [
+        "1",
+        "b9",
+        "2",
+        "b3",
+        "4",
+        "#11",
+        "5",
+        "#5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Whole tone",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "#11",
+        "#5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Diminished (whole-half)",
+      "intervals": [
+        "1",
+        "2",
+        "b3",
+        "4",
+        "#11",
+        "#5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Diminished (half-whole)",
+      "intervals": [
+        "1",
+        "b9",
+        "b3",
+        "3",
+        "#11",
+        "5",
+        "6",
+        "b7"
+      ]
+    },
+    {
+      "name": "Augmented",
+      "intervals": [
+        "1",
+        "b3",
+        "3",
+        "5",
+        "#5",
+        "7"
+      ]
+    },
+    {
+      "name": "Chromatic",
+      "intervals": [
+        "1",
+        "b9",
+        "2",
+        "b3",
+        "3",
+        "4",
+        "#11",
+        "5",
+        "#5",
+        "6",
+        "b7",
+        "7"
+      ]
+    },
+    {
+      "name": "Tritone",
+      "intervals": [
+        "1",
+        "b9",
+        "3",
+        "#11",
+        "5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Prometheus",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "#11",
+        "6",
+        "b7"
+      ]
+    },
+    {
+      "name": "Enigmatic",
+      "intervals": [
+        "1",
+        "b9",
+        "3",
+        "#11",
+        "#5",
+        "b7",
+        "7"
+      ]
+    },
+    {
+      "name": "Persian",
+      "intervals": [
+        "1",
+        "b9",
+        "3",
+        "4",
+        "#11",
+        "#5",
+        "7"
+      ]
+    },
+    {
+      "name": "Spanish 8-tone",
+      "intervals": [
+        "1",
+        "b9",
+        "b3",
+        "3",
+        "4",
+        "#11",
+        "#5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Major Locrian",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "#11",
+        "#5",
+        "b7"
+      ]
+    },
+    {
+      "name": "Leading whole tone",
+      "intervals": [
+        "1",
+        "2",
+        "3",
+        "#11",
+        "#5",
+        "b7",
+        "7"
+      ]
+    }
+  ],
+  "chords": [
+    {
+      "name": "Major",
+      "intervals": [
+        "1",
+        "3",
+        "5"
+      ]
+    },
+    {
+      "name": "Minor",
+      "intervals": [
+        "1",
+        "b3",
+        "5"
+      ]
+    },
+    {
+      "name": "aug",
+      "intervals": [
+        "1",
+        "3",
+        "#5"
+      ]
+    },
+    {
+      "name": "dim",
+      "intervals": [
+        "1",
+        "b3",
+        "#11"
+      ]
+    },
+    {
+      "name": "5",
+      "intervals": [
+        "1",
+        "5"
+      ]
+    },
+    {
+      "name": "sus2",
+      "intervals": [
+        "1",
+        "2",
+        "5"
+      ]
+    },
+    {
+      "name": "sus4",
+      "intervals": [
+        "1",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "name": "6",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "m6",
+      "intervals": [
+        "1",
+        "b3",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "6/9",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "6",
+        "2"
+      ]
+    },
+    {
+      "name": "m6/9",
+      "intervals": [
+        "1",
+        "b3",
+        "5",
+        "6",
+        "2"
+      ]
+    },
+    {
+      "name": "7",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "b7"
+      ]
+    },
+    {
+      "name": "maj7",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "7"
+      ]
+    },
+    {
+      "name": "m7",
+      "intervals": [
+        "1",
+        "b3",
+        "5",
+        "b7"
+      ]
+    },
+    {
+      "name": "m(maj7)",
+      "intervals": [
+        "1",
+        "b3",
+        "5",
+        "7"
+      ]
+    },
+    {
+      "name": "m7b5",
+      "intervals": [
+        "1",
+        "b3",
+        "#11",
+        "b7"
+      ]
+    },
+    {
+      "name": "dim7",
+      "intervals": [
+        "1",
+        "b3",
+        "#11",
+        "6"
+      ]
+    },
+    {
+      "name": "7sus2",
+      "intervals": [
+        "1",
+        "2",
+        "5",
+        "b7"
+      ]
+    },
+    {
+      "name": "7sus4",
+      "intervals": [
+        "1",
+        "4",
+        "5",
+        "b7"
+      ]
+    },
+    {
+      "name": "7b5",
+      "intervals": [
+        "1",
+        "3",
+        "#11",
+        "b7"
+      ]
+    },
+    {
+      "name": "7#5",
+      "intervals": [
+        "1",
+        "3",
+        "#5",
+        "b7"
+      ]
+    },
+    {
+      "name": "maj7b5",
+      "intervals": [
+        "1",
+        "3",
+        "#11",
+        "7"
+      ]
+    },
+    {
+      "name": "maj7#5",
+      "intervals": [
+        "1",
+        "3",
+        "#5",
+        "7"
+      ]
+    },
+    {
+      "name": "m7#5",
+      "intervals": [
+        "1",
+        "b3",
+        "#5",
+        "b7"
+      ]
+    },
+    {
+      "name": "add9",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "2"
+      ]
+    },
+    {
+      "name": "madd9",
+      "intervals": [
+        "1",
+        "b3",
+        "5",
+        "2"
+      ]
+    },
+    {
+      "name": "add11",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "4"
+      ]
+    },
+    {
+      "name": "9",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "b7",
+        "2"
+      ]
+    },
+    {
+      "name": "maj9",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "7",
+        "2"
+      ]
+    },
+    {
+      "name": "m9",
+      "intervals": [
+        "1",
+        "b3",
+        "5",
+        "b7",
+        "2"
+      ]
+    },
+    {
+      "name": "m(maj9)",
+      "intervals": [
+        "1",
+        "b3",
+        "5",
+        "7",
+        "2"
+      ]
+    },
+    {
+      "name": "9sus4",
+      "intervals": [
+        "1",
+        "4",
+        "5",
+        "b7",
+        "2"
+      ]
+    },
+    {
+      "name": "9b5",
+      "intervals": [
+        "1",
+        "3",
+        "#11",
+        "b7",
+        "2"
+      ]
+    },
+    {
+      "name": "9#5",
+      "intervals": [
+        "1",
+        "3",
+        "#5",
+        "b7",
+        "2"
+      ]
+    },
+    {
+      "name": "7b9",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "b7",
+        "b9"
+      ]
+    },
+    {
+      "name": "7#9",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "b7",
+        "b3"
+      ]
+    },
+    {
+      "name": "7#11",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "b7",
+        "#11"
+      ]
+    },
+    {
+      "name": "maj7#11",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "7",
+        "#11"
+      ]
+    },
+    {
+      "name": "maj9#11",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "7",
+        "2",
+        "#11"
+      ]
+    },
+    {
+      "name": "11",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "b7",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "name": "m11",
+      "intervals": [
+        "1",
+        "b3",
+        "5",
+        "b7",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "name": "m11b5",
+      "intervals": [
+        "1",
+        "b3",
+        "#11",
+        "b7",
+        "4"
+      ]
+    },
+    {
+      "name": "13",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "b7",
+        "2",
+        "6"
+      ]
+    },
+    {
+      "name": "maj13",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "7",
+        "2",
+        "6"
+      ]
+    },
+    {
+      "name": "m13",
+      "intervals": [
+        "1",
+        "b3",
+        "5",
+        "b7",
+        "2",
+        "6"
+      ]
+    },
+    {
+      "name": "13sus4",
+      "intervals": [
+        "1",
+        "4",
+        "5",
+        "b7",
+        "2",
+        "6"
+      ]
+    },
+    {
+      "name": "13#11",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "b7",
+        "2",
+        "#11",
+        "6"
+      ]
+    },
+    {
+      "name": "13b9",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "b7",
+        "b9",
+        "6"
+      ]
+    },
+    {
+      "name": "13#9",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "b7",
+        "b3",
+        "6"
+      ]
+    },
+    {
+      "name": "maj13#11",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "7",
+        "2",
+        "#11",
+        "6"
+      ]
+    },
+    {
+      "name": "7b9b5",
+      "intervals": [
+        "1",
+        "3",
+        "#11",
+        "b7",
+        "b9"
+      ]
+    },
+    {
+      "name": "7b9#5",
+      "intervals": [
+        "1",
+        "3",
+        "#5",
+        "b7",
+        "b9"
+      ]
+    },
+    {
+      "name": "7#9b5",
+      "intervals": [
+        "1",
+        "3",
+        "#11",
+        "b7",
+        "b3"
+      ]
+    },
+    {
+      "name": "7#9#5",
+      "intervals": [
+        "1",
+        "3",
+        "#5",
+        "b7",
+        "b3"
+      ]
+    },
+    {
+      "name": "9#11",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "b7",
+        "2",
+        "#11"
+      ]
+    },
+    {
+      "name": "11b9",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "b7",
+        "b9",
+        "4"
+      ]
+    },
+    {
+      "name": "7sus4b9",
+      "intervals": [
+        "1",
+        "4",
+        "5",
+        "b7",
+        "b9"
+      ]
+    },
+    {
+      "name": "7add13",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "b7",
+        "6"
+      ]
+    },
+    {
+      "name": "m7b9",
+      "intervals": [
+        "1",
+        "b3",
+        "5",
+        "b7",
+        "b9"
+      ]
+    },
+    {
+      "name": "m7add11",
+      "intervals": [
+        "1",
+        "b3",
+        "5",
+        "b7",
+        "4"
+      ]
+    },
+    {
+      "name": "m9b5",
+      "intervals": [
+        "1",
+        "b3",
+        "#11",
+        "b7",
+        "2"
+      ]
+    },
+    {
+      "name": "m(b6)",
+      "intervals": [
+        "1",
+        "b3",
+        "5",
+        "#5"
+      ]
+    },
+    {
+      "name": "dim(maj7)",
+      "intervals": [
+        "1",
+        "b3",
+        "#11",
+        "7"
+      ]
+    },
+    {
+      "name": "add#11",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "#11"
+      ]
+    },
+    {
+      "name": "6#11",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "6",
+        "#11"
+      ]
+    },
+    {
+      "name": "sus2/4",
+      "intervals": [
+        "1",
+        "2",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "name": "maj7sus2",
+      "intervals": [
+        "1",
+        "2",
+        "5",
+        "7"
+      ]
+    },
+    {
+      "name": "maj7sus4",
+      "intervals": [
+        "1",
+        "4",
+        "5",
+        "7"
+      ]
+    },
+    {
+      "name": "maj9#5",
+      "intervals": [
+        "1",
+        "3",
+        "#5",
+        "7",
+        "2"
+      ]
+    },
+    {
+      "name": "maj11",
+      "intervals": [
+        "1",
+        "3",
+        "5",
+        "7",
+        "2",
+        "4"
+      ]
+    }
+  ],
+  "themes": [
+    "Default",
+    "Rosewood",
+    "Maple"
+  ]
+}

@@ -1,0 +1,219 @@
+# holyfret
+
+> holyfret shows any scale, chord or interval across the fretboard of many
+> string instruments (guitar, bass, ukulele, mandolin, banjo and more). It is
+> a free, no-sign-up, in-browser tool at https://holyfret.com. Every view has a
+> shareable URL, so you can build a link to an exact fretboard and hand it to
+> a user. This file lists the full catalog and the URL grammar.
+
+## Building a link to a fretboard
+
+Open the interactive app at `https://holyfret.com/index.html` with query parameters:
+
+```
+https://holyfret.com/index.html?instrument=Guitar&tuning=Standard&key=E&scale=Minor%20pentatonic
+```
+
+Parameters (URL-encode spaces, e.g. `Minor%20pentatonic`):
+
+- `instrument` — an instrument name from the list below (default: Guitar).
+- `tuning` — a tuning name for that instrument (default: its first tuning).
+- `key` — root note: C Db D Eb E F Gb G Ab A Bb B (add `&sharps=1` to spell with sharps).
+- `scale` — a scale name from the list below, OR
+- `chord` — a chord name from the list below (use `scale` or `chord`, not both).
+- `mode` — `intervals`, `notes` or `both` (label style; optional).
+- `frets` — number of frets, 3-36 (optional). `lefty=1` for a left-handed board.
+
+Examples:
+
+- C major scale on guitar: https://holyfret.com/index.html?instrument=Guitar&tuning=Standard&key=C&scale=Major
+- A minor pentatonic on bass: https://holyfret.com/index.html?instrument=Bass&tuning=Standard&key=A&scale=Minor%20pentatonic
+- D7 chord on ukulele: https://holyfret.com/index.html?instrument=Ukulele&tuning=Standard&key=D&chord=7
+
+## Machine-readable catalog
+
+- [catalog.json](https://holyfret.com/api/catalog.json): every instrument, tuning
+  (as MIDI + note names), scale and chord, plus the URL grammar above, as JSON.
+
+## Guide pages (static, readable without JavaScript)
+
+- [Scale & chord guides](https://holyfret.com/guides.html): reference pages with note
+  names, intervals and fretboard diagrams for common scales and chords.
+- [About holyfret](https://holyfret.com/about.html)
+
+## Instruments
+
+- **Guitar** — 6 strings, 24 frets. Tunings: Standard (E A D G B E), Drop D (D A D G B E), DADGAD (D A D G A D), Open G (D G D G B D).
+- **Guitar (7-string)** — 7 strings, 24 frets. Tunings: Standard (B E A D G B E).
+- **Bass** — 4 strings, 24 frets. Tunings: Standard (E A D G), Drop D (D A D G), 5-string (B E A D G), 6-string (B E A D G C).
+- **Ukulele** — 4 strings, 15 frets. Tunings: Standard (G C E A), Baritone (D G B E).
+- **Mandolin** — 4 strings, 20 frets. Tunings: Standard (G D A E).
+- **Banjo (5-string)** — 5 strings, 22 frets. Tunings: Open G (G D G B D), Double C (G C G C D).
+- **Banjo (tenor)** — 4 strings, 19 frets. Tunings: Standard (C G D A), Irish (G D A E).
+- **Bouzouki (Irish)** — 4 strings, 22 frets. Tunings: GDAD (G D A D), GDAE (G D A E).
+- **Dobro** — 6 strings, 19 frets. Tunings: Open G (G B D G B D).
+- **Baritone guitar** — 6 strings, 24 frets. Tunings: Standard (B E A D F# B).
+- **Lap steel** — 6 strings, 24 frets. Tunings: C6 (C E G A C E), Open E (E B E G# B E).
+
+## Scales
+
+Each scale is listed with its intervals (1 = root).
+
+- **Major** — 1 2 3 4 5 6 7
+- **Natural minor** — 1 2 b3 4 5 #5 b7
+- **Harmonic minor** — 1 2 b3 4 5 #5 7
+- **Melodic minor** — 1 2 b3 4 5 6 7
+- **Harmonic major** — 1 2 3 4 5 #5 7
+- **Double harmonic** — 1 b9 3 4 5 #5 7
+- **Hungarian minor** — 1 2 b3 #11 5 #5 7
+- **Hungarian major** — 1 b3 3 #11 5 6 b7
+- **Neapolitan minor** — 1 b9 b3 4 5 #5 7
+- **Neapolitan major** — 1 b9 b3 4 5 6 7
+- **Dorian** — 1 2 b3 4 5 6 b7
+- **Phrygian** — 1 b9 b3 4 5 #5 b7
+- **Lydian** — 1 2 3 #11 5 6 7
+- **Mixolydian** — 1 2 3 4 5 6 b7
+- **Locrian** — 1 b9 b3 4 #11 #5 b7
+- **Dorian b2** — 1 b9 b3 4 5 6 b7
+- **Lydian augmented** — 1 2 3 #11 #5 6 7
+- **Lydian dominant** — 1 2 3 #11 5 6 b7
+- **Mixolydian b6** — 1 2 3 4 5 #5 b7
+- **Locrian #2** — 1 2 b3 4 #11 #5 b7
+- **Altered** — 1 b9 b3 3 #11 #5 b7
+- **Locrian nat6** — 1 b9 b3 4 #11 6 b7
+- **Ionian augmented** — 1 2 3 4 #5 6 7
+- **Dorian #4** — 1 2 b3 #11 5 6 b7
+- **Phrygian dominant** — 1 b9 3 4 5 #5 b7
+- **Lydian #2** — 1 b3 3 #11 5 6 7
+- **Ultralocrian** — 1 b9 b3 3 #11 #5 6
+- **Major pentatonic** — 1 2 3 5 6
+- **Minor pentatonic** — 1 b3 4 5 b7
+- **Blues** — 1 b3 4 #11 5 b7
+- **Major blues** — 1 2 b3 3 5 6
+- **Egyptian** — 1 2 4 5 b7
+- **Dominant pentatonic** — 1 2 3 5 b7
+- **Hirajoshi** — 1 2 b3 5 #5
+- **In (Sakura)** — 1 b9 4 5 #5
+- **Iwato** — 1 b9 4 #11 b7
+- **Insen** — 1 b9 4 5 b7
+- **Yo** — 1 2 4 5 6
+- **Balinese pelog** — 1 b9 b3 5 #5
+- **Bebop dominant** — 1 2 3 4 5 6 b7 7
+- **Bebop major** — 1 2 3 4 5 #5 6 7
+- **Bebop Dorian** — 1 2 b3 3 4 5 6 b7
+- **Bebop melodic minor** — 1 2 b3 4 5 #5 6 7
+- **Dorian b5** — 1 2 b3 4 #11 6 b7
+- **Phrygian b4** — 1 b9 b3 3 5 #5 b7
+- **Lydian b3** — 1 2 b3 #11 5 6 7
+- **Mixolydian b2** — 1 b9 3 4 5 6 b7
+- **Lydian augmented #2** — 1 b3 3 #11 #5 6 7
+- **Locrian bb7** — 1 b9 b3 4 #11 #5 6
+- **Kumoi** — 1 2 b3 5 6
+- **Man Gong** — 1 b3 4 #5 b7
+- **Chinese** — 1 3 #11 5 7
+- **Hamsadhwani** — 1 2 3 5 7
+- **Okinawan** — 1 3 4 5 7
+- **Hawaiian** — 1 2 b3 5 6 7
+- **Marva** — 1 b9 3 #11 5 6 7
+- **Purvi** — 1 b9 3 #11 5 #5 7
+- **Todi** — 1 b9 b3 #11 5 #5 7
+- **Ichikosucho** — 1 2 3 4 #11 5 6 7
+- **Major hexatonic** — 1 2 3 4 5 6
+- **Minor hexatonic** — 1 2 b3 4 5 b7
+- **Bebop harmonic minor** — 1 2 b3 4 5 #5 b7 7
+- **Composite blues** — 1 2 b3 3 4 #11 5 6 b7
+- **Lydian minor** — 1 2 3 #11 5 #5 b7
+- **Enigmatic minor** — 1 b9 b3 #11 5 b7 7
+- **Prometheus Neapolitan** — 1 b9 3 #11 6 b7
+- **Messiaen mode 3** — 1 2 b3 3 #11 5 #5 b7 7
+- **Messiaen mode 4** — 1 b9 2 4 #11 5 #5 7
+- **Messiaen mode 5** — 1 b9 4 #11 5 7
+- **Messiaen mode 6** — 1 2 3 4 #11 #5 b7 7
+- **Messiaen mode 7** — 1 b9 2 b3 4 #11 5 #5 6 7
+- **Whole tone** — 1 2 3 #11 #5 b7
+- **Diminished (whole-half)** — 1 2 b3 4 #11 #5 6 7
+- **Diminished (half-whole)** — 1 b9 b3 3 #11 5 6 b7
+- **Augmented** — 1 b3 3 5 #5 7
+- **Chromatic** — 1 b9 2 b3 3 4 #11 5 #5 6 b7 7
+- **Tritone** — 1 b9 3 #11 5 b7
+- **Prometheus** — 1 2 3 #11 6 b7
+- **Enigmatic** — 1 b9 3 #11 #5 b7 7
+- **Persian** — 1 b9 3 4 #11 #5 7
+- **Spanish 8-tone** — 1 b9 b3 3 4 #11 #5 b7
+- **Major Locrian** — 1 2 3 4 #11 #5 b7
+- **Leading whole tone** — 1 2 3 #11 #5 b7 7
+
+## Chords
+
+Each chord is listed with its intervals (1 = root).
+
+- **Major** — 1 3 5
+- **Minor** — 1 b3 5
+- **aug** — 1 3 #5
+- **dim** — 1 b3 #11
+- **5** — 1 5
+- **sus2** — 1 2 5
+- **sus4** — 1 4 5
+- **6** — 1 3 5 6
+- **m6** — 1 b3 5 6
+- **6/9** — 1 3 5 6 2
+- **m6/9** — 1 b3 5 6 2
+- **7** — 1 3 5 b7
+- **maj7** — 1 3 5 7
+- **m7** — 1 b3 5 b7
+- **m(maj7)** — 1 b3 5 7
+- **m7b5** — 1 b3 #11 b7
+- **dim7** — 1 b3 #11 6
+- **7sus2** — 1 2 5 b7
+- **7sus4** — 1 4 5 b7
+- **7b5** — 1 3 #11 b7
+- **7#5** — 1 3 #5 b7
+- **maj7b5** — 1 3 #11 7
+- **maj7#5** — 1 3 #5 7
+- **m7#5** — 1 b3 #5 b7
+- **add9** — 1 3 5 2
+- **madd9** — 1 b3 5 2
+- **add11** — 1 3 5 4
+- **9** — 1 3 5 b7 2
+- **maj9** — 1 3 5 7 2
+- **m9** — 1 b3 5 b7 2
+- **m(maj9)** — 1 b3 5 7 2
+- **9sus4** — 1 4 5 b7 2
+- **9b5** — 1 3 #11 b7 2
+- **9#5** — 1 3 #5 b7 2
+- **7b9** — 1 3 5 b7 b9
+- **7#9** — 1 3 5 b7 b3
+- **7#11** — 1 3 5 b7 #11
+- **maj7#11** — 1 3 5 7 #11
+- **maj9#11** — 1 3 5 7 2 #11
+- **11** — 1 3 5 b7 2 4
+- **m11** — 1 b3 5 b7 2 4
+- **m11b5** — 1 b3 #11 b7 4
+- **13** — 1 3 5 b7 2 6
+- **maj13** — 1 3 5 7 2 6
+- **m13** — 1 b3 5 b7 2 6
+- **13sus4** — 1 4 5 b7 2 6
+- **13#11** — 1 3 5 b7 2 #11 6
+- **13b9** — 1 3 5 b7 b9 6
+- **13#9** — 1 3 5 b7 b3 6
+- **maj13#11** — 1 3 5 7 2 #11 6
+- **7b9b5** — 1 3 #11 b7 b9
+- **7b9#5** — 1 3 #5 b7 b9
+- **7#9b5** — 1 3 #11 b7 b3
+- **7#9#5** — 1 3 #5 b7 b3
+- **9#11** — 1 3 5 b7 2 #11
+- **11b9** — 1 3 5 b7 b9 4
+- **7sus4b9** — 1 4 5 b7 b9
+- **7add13** — 1 3 5 b7 6
+- **m7b9** — 1 b3 5 b7 b9
+- **m7add11** — 1 b3 5 b7 4
+- **m9b5** — 1 b3 #11 b7 2
+- **m(b6)** — 1 b3 5 #5
+- **dim(maj7)** — 1 b3 #11 7
+- **add#11** — 1 3 5 #11
+- **6#11** — 1 3 5 6 #11
+- **sus2/4** — 1 2 4 5
+- **maj7sus2** — 1 2 5 7
+- **maj7sus4** — 1 4 5 7
+- **maj9#5** — 1 3 #5 7 2
+- **maj11** — 1 3 5 7 2 4
