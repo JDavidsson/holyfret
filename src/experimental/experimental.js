@@ -22,13 +22,13 @@
      * stay a quiet neutral so the harmony reads at a glance. Mirrors the
      * --iv-* custom properties in experimental.css. */
     var ROOT = '#c47f22', THIRD = '#2f8a63', FIFTH = '#3f74b4',
-        SEVENTH = '#8a5bac', PASS = '#776f63';
+        SEVENTH = '#8a5bac', OTHER = '#767b8c';
     var IV_COLOR = {
         0: ROOT,                        // 1
         3: THIRD, 4: THIRD,             // b3 / 3
         7: FIFTH,                       // 5
         10: SEVENTH, 11: SEVENTH,       // b7 / 7
-        1: PASS, 2: PASS, 5: PASS, 6: PASS, 8: PASS, 9: PASS
+        1: OTHER, 2: OTHER, 5: OTHER, 6: OTHER, 8: OTHER, 9: OTHER
     };
 
     function rootPc() {
@@ -49,7 +49,7 @@
                 var pc = Number(m.dataset.pc);
                 if (Number.isNaN(pc)) return;
                 var iv = ((pc - root) % 12 + 12) % 12;
-                m.style.backgroundColor = IV_COLOR[iv] || PASS;
+                m.style.backgroundColor = IV_COLOR[iv] || OTHER;
             });
         } catch (e) { /* never break the app */ }
     }
@@ -60,7 +60,7 @@
             if (!cont || document.getElementById('iv-legend')) return;
             var items = [
                 ['Root', ROOT], ['3rd', THIRD], ['5th', FIFTH],
-                ['7th', SEVENTH], ['Passing', PASS]
+                ['7th', SEVENTH], ['Other', OTHER]
             ];
             var row = document.createElement('div');
             row.id = 'iv-legend';

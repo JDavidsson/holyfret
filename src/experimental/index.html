@@ -20,14 +20,17 @@
 
     <header>
         <div class="header-bar">
-            <a class="logo" id="logo" href="../index.html" data-t="ui.logo">holyfret.com</a>
+            <span class="brand">
+                <a class="logo" id="logo" href="../index.html" data-t="ui.logo">holyfret.com</a>
+                <span class="brand-sep">&mdash;</span>
+                <span id="slogan" class="brand-slogan">Get a grip on the fretboard</span>
+            </span>
             <nav class="sitenav"><a href="../index.html" data-t="ui.nav.home">Home</a> &middot;
                 <a href="../index.html" data-t="ui.nav.tutorials">Tutorials</a> &middot;
                 <a href="../simple/index.html" data-t="ui.nav.simple">Simple</a> &middot;
                 <a href="../guides.html" data-t="ui.nav.guides">Guides</a> &middot;
                 <a href="../about.html" data-t="ui.nav.about">About</a></nav>
         </div>
-        <p class="slogan"><span id="slogan">Get a grip on the fretboard</span>.</p>
     </header>
 
     <section class="options">
@@ -124,27 +127,29 @@
 
     </section>
 
-    <div id="summary" class="summary"></div>
-    <div class="matches">
-        <div id="chord-matches" class="match-line" hidden></div>
-        <div id="scale-matches" class="match-line" hidden></div>
-    </div>
+    <section class="result">
+        <div id="summary" class="summary"></div>
+        <div class="matches">
+            <div id="chord-matches" class="match-line" hidden></div>
+            <div id="scale-matches" class="match-line" hidden></div>
+        </div>
 
-    <div id="voicing-bar" hidden>
-        <button id="voicing-prev" data-tt="ui.tooltips.voicingPrev" title="Previous voicing">&#9664;</button>
-        <span id="voicing-label"></span>
-        <button id="voicing-next" data-tt="ui.tooltips.voicingNext" title="Next voicing">&#9654;</button>
-        <label id="voicing-all-label" data-tt="ui.tooltips.showAllVoicings" title="Highlight every voicing at once, one color each">
-            <span data-t="ui.controls.showAllVoicings">Show all voicings</span>
-            <input type="checkbox" id="voicing-all">
-        </label>
-        <label id="voicing-inv-label" data-tt="ui.tooltips.inversions" title="Also allow shapes with a chord tone other than the root in the bass">
-            <span data-t="ui.controls.inversions">Inversions</span>
-            <input type="checkbox" id="voicing-inv">
-        </label>
-    </div>
+        <div id="voicing-bar" hidden>
+            <button id="voicing-prev" data-tt="ui.tooltips.voicingPrev" title="Previous voicing">&#9664;</button>
+            <span id="voicing-label"></span>
+            <button id="voicing-next" data-tt="ui.tooltips.voicingNext" title="Next voicing">&#9654;</button>
+            <label id="voicing-all-label" data-tt="ui.tooltips.showAllVoicings" title="Highlight every voicing at once, one color each">
+                <span data-t="ui.controls.showAllVoicings">Show all voicings</span>
+                <input type="checkbox" id="voicing-all">
+            </label>
+            <label id="voicing-inv-label" data-tt="ui.tooltips.inversions" title="Also allow shapes with a chord tone other than the root in the bass">
+                <span data-t="ui.controls.inversions">Inversions</span>
+                <input type="checkbox" id="voicing-inv">
+            </label>
+        </div>
 
-    <div id="fretboard-container"></div>
+        <div id="fretboard-container"></div>
+    </section>
 
     <details class="board-note-row" id="comment-details">
         <summary data-t="ui.controls.addComment">Add comment</summary>
