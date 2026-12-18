@@ -82,8 +82,10 @@ function transform(html, rel) {
         '$1\n<meta name="robots" content="noindex, nofollow">\n' +
         '<meta name="color-scheme" content="dark">');
 
-    // 4. drop the Simple nav link (and its separator)
+    // 4. drop the Simple and Tutorials nav links (dead/duplicate here) with
+    //    their separators
     html = html.replace(/\s*<a href="(?:\.\.\/)?simple\/index\.html">Simple<\/a>\s*&middot;/g, '');
+    html = html.replace(/\s*<a href="(?:\.\.\/)?index\.html">Tutorials<\/a>\s*&middot;/g, '');
 
     // 5. recolour the baked diagrams
     html = recolorSvg(html);
