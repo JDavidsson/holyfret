@@ -30,6 +30,20 @@ scale or chord catalog, regenerate and commit them:
 node tools/generate-agent-files.js
 ```
 
+### Experimental UI
+
+`src/experimental/` holds a dark-themed preview of the whole site. Its app
+(`index.html`, `experimental.css`, `experimental.js`) is hand-authored; the
+content pages (About, Guides and the scale/chord guides) are a dark-skinned
+mirror of the public pages, generated from them:
+
+```
+node tools/build-experimental.js
+```
+
+Re-run it after adding or editing a public content page. The generated pages
+are marked `noindex` so they don't compete with the live pages in search.
+
 ## Screenshots
 
 ![Holyfret showing a chord on a bass fretboard](docs/screenshot_bass_1.png)

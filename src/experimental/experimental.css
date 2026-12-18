@@ -285,6 +285,45 @@ input[type="checkbox"] { accent-color: var(--accent); }
 footer { border-top: 1px solid var(--panel-border); padding-top: 1rem; }
 .footer-info { color: var(--ink-dim); }
 
+/* ---- content pages: About, Guides, scale/chord guides ---------------- */
+
+/* the reading column (.lp) and the baked SEO fretboard SVGs are shared
+ * with the public site's style.css; here we only recolour them so the
+ * whole site reads as one dark theme. */
+.lp { color: var(--ink); }
+.lp h1, .lp h2 { color: var(--ink); }
+.lp h2 { margin-top: 2.2rem; }
+.lp p { color: var(--ink-dim); }
+.lp .facts { color: var(--ink); }
+.lp .cap { color: var(--ink-faint); }
+.lp .pitch { color: var(--ink-faint); }
+.lp a { color: var(--accent-strong); }
+.lp ul { line-height: 1.75; }
+.lp ul a { text-decoration: none; }
+.lp ul a:hover { text-decoration: underline; }
+
+/* the static diagrams sit in the same dark wooden frame as the app board */
+.lp .board {
+    background: var(--board-frame);
+    border: 1px solid var(--board-frame-border);
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 0.8rem;
+    overflow-x: auto;
+}
+.lp .board svg { display: block; }
+
+/* abcjs staff: force the engraving light on the dark board */
+#lp-sheet svg path { fill: var(--ink) !important; }
+#lp-sheet svg text { fill: var(--ink-dim) !important; }
+
+/* the call-to-action gets the amber accent, like Save image */
+.lp .cta {
+    background: var(--accent);
+    color: #241a10;
+    border-radius: var(--radius-sm);
+}
+.lp .cta:hover { background: var(--accent-strong); }
+
 /* ---- mobile / touch --------------------------------------------------- */
 
 @media (max-width: 600px) {
