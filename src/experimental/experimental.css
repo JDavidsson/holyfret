@@ -1,71 +1,42 @@
-/* holyfret — experimental UI skin.
+/* holyfret — experimental UI skin (v2: dark-only, Rosewood board, notes
+ * coloured by harmonic function).
  *
- * Loaded AFTER the base style.css, so this file only overrides the page
- * "chrome" (surfaces, controls, type, dark mode, mobile). It never touches
- * the fretboard's own colours: those come from the selected board theme as
- * inline CSS variables that main.js sets on <html>, and the PNG export reads
- * the theme object directly — so nothing here can change what gets saved.
+ * Loaded AFTER the base style.css, so this file only restyles the page
+ * "chrome". The board's wood/marker base colours come from the Rosewood
+ * theme (inline CSS variables main.js sets on <html>); the per-note
+ * function colours are applied by experimental.js as inline styles, which
+ * win over the theme. The PNG export still renders from the theme object,
+ * so what you save is the plain Rosewood board — the colour layer is a
+ * screen-only study aid for now.
  */
 
-/* ---- palette ---------------------------------------------------------- */
-
 :root {
-    --page-bg: #faf9f7;        /* warm off-white */
-    --panel-bg: #ffffff;
-    --panel-border: #e8e4dd;
-    --ink: #1b1a18;
-    --ink-dim: #6b6660;
-    --ink-faint: #928c84;
-    --field-bg: #ffffff;
-    --field-border: #d8d3ca;
-    --field-border-hover: #b7b0a4;
-    --accent: #b9671f;         /* restrained amber, nods to the wood themes */
-    --accent-strong: #9d560f;
-    --accent-ring: rgba(185, 103, 31, 0.35);
-    --board-card: #ffffff;     /* the board always sits on light "paper" */
-    --board-card-border: #e8e4dd;
-    --board-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-    --radius: 8px;
-    --radius-sm: 6px;
-}
+    --page-bg: #14100d;        /* warm near-black */
+    --panel-bg: #1d1813;
+    --panel-border: #302822;
+    --ink: #efe9e1;
+    --ink-dim: #b2a899;
+    --ink-faint: #8a8176;
+    --field-bg: #251f19;
+    --field-border: #3a3027;
+    --field-border-hover: #574a3c;
+    --accent: #d98b3f;         /* warm amber, ties to the rosewood */
+    --accent-strong: #e8a259;
+    --accent-ring: rgba(217, 139, 63, 0.40);
 
-/* dark chrome: when the user picked it, or the OS prefers it and the user
- * has not forced light. The board stays on its light card either way. */
-@media (prefers-color-scheme: dark) {
-    :root:not([data-chrome="light"]) {
-        --page-bg: #15171a;
-        --panel-bg: #1e2126;
-        --panel-border: #2d323a;
-        --ink: #eceae6;
-        --ink-dim: #a8a39b;
-        --ink-faint: #7f7a72;
-        --field-bg: #262a30;
-        --field-border: #3a4049;
-        --field-border-hover: #525a66;
-        --accent: #e0914a;
-        --accent-strong: #eda865;
-        --accent-ring: rgba(224, 145, 74, 0.45);
-        --board-card: #f4f2ee;
-        --board-card-border: #0c0d0f;
-        --board-card-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-    }
-}
-:root[data-chrome="dark"] {
-    --page-bg: #15171a;
-    --panel-bg: #1e2126;
-    --panel-border: #2d323a;
-    --ink: #eceae6;
-    --ink-dim: #a8a39b;
-    --ink-faint: #7f7a72;
-    --field-bg: #262a30;
-    --field-border: #3a4049;
-    --field-border-hover: #525a66;
-    --accent: #e0914a;
-    --accent-strong: #eda865;
-    --accent-ring: rgba(224, 145, 74, 0.45);
-    --board-card: #f4f2ee;
-    --board-card-border: #0c0d0f;
-    --board-card-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    /* the board sits in a dark, slightly-raised frame — no white anywhere */
+    --board-frame: #120d0a;
+    --board-frame-border: #35291f;
+
+    /* note colours by harmonic function (also mirrored in experimental.js) */
+    --iv-root: #c47f22;
+    --iv-third: #2f8a63;
+    --iv-fifth: #3f74b4;
+    --iv-seventh: #8a5bac;
+    --iv-pass: #776f63;
+
+    --radius: 10px;
+    --radius-sm: 7px;
 }
 
 /* ---- base page -------------------------------------------------------- */
@@ -73,7 +44,9 @@
 html { font-size: 13px; }
 
 body {
-    background: var(--page-bg);
+    background:
+        radial-gradient(120% 80% at 50% -10%, #1c1711 0%, var(--page-bg) 60%);
+    background-attachment: fixed;
     color: var(--ink);
     margin: 0;
     padding: 1rem clamp(1rem, 4vw, 2.5rem) 3rem;
@@ -84,56 +57,13 @@ a { color: var(--accent-strong); }
 
 /* ---- header ----------------------------------------------------------- */
 
-.header-bar {
-    border-bottom: 1px solid var(--panel-border);
-    align-items: center;
-}
-
+.header-bar { border-bottom: 1px solid var(--panel-border); align-items: center; }
 .logo { color: var(--ink); letter-spacing: -0.01em; }
-
-.header-right {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    flex-wrap: wrap;
-}
-
 .sitenav { color: var(--ink-faint); }
 .sitenav a { color: var(--ink-dim); text-decoration: none; }
 .sitenav a:hover { color: var(--accent-strong); text-decoration: underline; }
 
-.chrome-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.2rem;
-    height: 2.2rem;
-    padding: 0;
-    border: 1px solid var(--field-border);
-    border-radius: 50%;
-    background: var(--field-bg);
-    color: var(--ink-dim);
-    cursor: pointer;
-    transition: border-color .15s, color .15s;
-}
-.chrome-toggle:hover { color: var(--accent-strong); border-color: var(--field-border-hover); }
-.chrome-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-/* show the icon for the mode you'd switch TO */
-.chrome-toggle .icon-sun { display: none; }
-.chrome-toggle .icon-moon { display: block; }
-@media (prefers-color-scheme: dark) {
-    :root:not([data-chrome="light"]) .chrome-toggle .icon-sun { display: block; }
-    :root:not([data-chrome="light"]) .chrome-toggle .icon-moon { display: none; }
-}
-:root[data-chrome="dark"] .chrome-toggle .icon-sun { display: block; }
-:root[data-chrome="dark"] .chrome-toggle .icon-moon { display: none; }
-
-.slogan {
-    color: var(--ink-dim);
-    font-size: 1.1rem;
-    margin-top: 0.5rem;
-}
+.slogan { color: var(--ink-dim); font-size: 1.1rem; margin-top: 0.5rem; }
 
 /* ---- control panel ---------------------------------------------------- */
 
@@ -141,25 +71,22 @@ a { color: var(--accent-strong); }
     background: var(--panel-bg);
     border: 1px solid var(--panel-border);
     border-radius: var(--radius);
-    padding: 1.1rem 1.2rem 0.4rem;
+    padding: 1.1rem 1.2rem 0.5rem;
     margin: 1.2rem 0 1rem;
 }
 
 .control-row { gap: 0.9rem 1.3rem; }
-
 .control-row label { gap: 0.3rem; font-weight: 600; }
 
-/* captions above each field: small, quiet, uppercase tracking */
 .control-row label > span,
 .section-label {
     font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--ink-dim);
 }
 
-/* unify every field to one height, one border, one radius */
 .control-row input,
 .control-row select,
 .combobox input {
@@ -173,6 +100,8 @@ a { color: var(--accent-strong); }
     transition: border-color .15s, box-shadow .15s;
 }
 .control-row select { padding-right: 1.6rem; cursor: pointer; }
+/* native select dropdowns render dark */
+.control-row select, .control-row select option { color: var(--ink); background-color: var(--field-bg); }
 
 .control-row input:hover,
 .control-row select:hover,
@@ -186,29 +115,27 @@ a { color: var(--accent-strong); }
     box-shadow: 0 0 0 3px var(--accent-ring);
 }
 
-/* the combobox chevron, re-tinted for dark mode */
 .combobox input {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23999' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23b2a899' stroke-width='1.5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.55rem center;
 }
-
 .combobox-menu {
     background: var(--panel-bg);
     border: 1px solid var(--field-border);
     border-radius: var(--radius-sm);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     margin-top: 2px;
 }
 .combobox-item { color: var(--ink); }
 .combobox-item:hover,
-.combobox-item.active { background: var(--accent); color: #fff; }
+.combobox-item.active { background: var(--accent); color: #241a10; }
 
-/* checkboxes adopt the accent instead of stock blue */
 input[type="checkbox"] { accent-color: var(--accent); }
-
-/* tuning/number fields a touch wider so they breathe */
 .control-row input[type="number"] { width: 4.4rem; }
+
+/* this build is fixed to the Rosewood board, so hide the theme chooser */
+.advanced label:has(#theme-select) { display: none; }
 
 /* ---- buttons ---------------------------------------------------------- */
 
@@ -228,115 +155,92 @@ input[type="checkbox"] { accent-color: var(--accent); }
 #full-reset:hover,
 #reset-selection:hover,
 .zoom-controls button:hover,
-#voicing-bar button:hover {
-    border-color: var(--accent);
-    color: var(--accent-strong);
-}
-.board-actions button:focus-visible,
-.chrome-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#voicing-bar button:hover { border-color: var(--accent); color: var(--accent-strong); }
+.board-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* primary action: Save image, filled accent */
-#save-image {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-}
-#save-image:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+#save-image { background: var(--accent); border-color: var(--accent); color: #241a10; }
+#save-image:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: #241a10; }
 
 /* ---- "More options" expander ----------------------------------------- */
 
 .advanced { margin: 0 0 1rem; }
 .advanced > summary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    list-style: none;
-    cursor: pointer;
-    width: fit-content;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    list-style: none; cursor: pointer; width: fit-content;
     padding: 0.35rem 0;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    color: var(--ink-dim);
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--ink-dim);
 }
 .advanced > summary::-webkit-details-marker { display: none; }
 .advanced > summary::before {
-    content: "";
-    width: 0.5rem; height: 0.5rem;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: rotate(-45deg);
-    transition: transform .15s;
+    content: ""; width: 0.5rem; height: 0.5rem;
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg); transition: transform .15s;
 }
 .advanced[open] > summary::before { transform: rotate(45deg); }
 .advanced > summary:hover { color: var(--accent-strong); }
 .advanced .control-row { margin-top: 0.7rem; }
 
-/* ---- selection / summary / chips ------------------------------------- */
+/* ---- summary / chips -------------------------------------------------- */
 
 .summary { color: var(--ink-dim); font-size: 1.05rem; }
-
 .match-line { color: var(--ink-dim); }
-.match-chip {
-    background: var(--field-bg);
-    border: 1px solid var(--field-border);
-    color: var(--ink);
-}
-.match-chip:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.match-chip { background: var(--field-bg); border: 1px solid var(--field-border); color: var(--ink); }
+.match-chip:hover { background: var(--accent); border-color: var(--accent); color: #241a10; }
 .match-chip.samekey { border-color: var(--accent); color: var(--accent-strong); font-weight: 700; }
 
-/* ---- fretboard: sits on a light "paper" card ------------------------- */
+/* ---- fretboard: inlaid in a dark wooden frame ------------------------- */
 
 #fretboard-container {
-    background: var(--board-card);
-    border: 1px solid var(--board-card-border);
+    background: var(--board-frame);
+    border: 1px solid var(--board-frame-border);
     border-radius: var(--radius);
-    box-shadow: var(--board-card-shadow);
-    padding: 0.4rem 0.8rem;
-    margin: 0.6rem 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 30px rgba(0, 0, 0, 0.45);
+    padding: 1rem 1.1rem;
+    margin: 0.7rem 0;
     width: fit-content;
     max-width: 100%;
     overflow-x: auto;
 }
-#fretboard-container .fretboard { padding: 0.6rem 0; }
+#fretboard-container .fretboard { padding: 0.5rem 0; }
 
-/* make the root pop with a thin accent ring (screen only; the theme's own
- * colours still fill the marker, so the PNG export is unchanged) */
-.marker.highlight.root { box-shadow: 0 0 0 2px var(--accent); }
+/* the tonic keeps a faint bone-coloured ring so it reads instantly */
+.marker.highlight.root { box-shadow: 0 0 0 2px rgba(240, 225, 196, 0.65); }
 
-/* ---- comment / sheet / footer ---------------------------------------- */
+/* ---- function legend under the board --------------------------------- */
+
+.iv-legend {
+    display: flex; flex-wrap: wrap; gap: 0.3rem 1rem;
+    margin: 0.2rem 0 0.4rem;
+    font-size: 0.82rem; color: var(--ink-dim);
+}
+.iv-legend .k { display: inline-flex; align-items: center; gap: 0.4rem; }
+.iv-legend .sw { width: 0.85rem; height: 0.85rem; border-radius: 50%; flex-shrink: 0; }
+
+/* ---- comment / footer ------------------------------------------------- */
 
 #comment-details > summary { color: var(--ink-dim); }
 #board-comment {
-    background: var(--field-bg);
-    color: var(--ink);
-    border: 1px solid var(--field-border);
-    border-radius: var(--radius-sm);
+    background: var(--field-bg); color: var(--ink);
+    border: 1px solid var(--field-border); border-radius: var(--radius-sm);
 }
-
 footer { border-top: 1px solid var(--panel-border); padding-top: 1rem; }
 .footer-info { color: var(--ink-dim); }
 
 /* ---- mobile / touch --------------------------------------------------- */
 
 @media (max-width: 600px) {
-    html { font-size: 13px; }
     body { padding: 0.8rem 1rem 2.5rem; }
-
-    .options { padding: 0.9rem 0.9rem 0.3rem; }
-
-    /* let the two search fields and selects fill the width on a phone */
+    .options { padding: 0.9rem 0.9rem 0.4rem; }
     .control-row.primary label { flex: 1 1 8.5rem; }
     .control-row.primary .combobox,
     .control-row.primary .combobox input,
     .control-row.primary select { width: 100% !important; }
-
+    #fretboard-container { padding: 0.7rem 0.6rem; }
     .board-actions { gap: 0.4rem; }
     .board-actions button { flex: 1 1 auto; }
 }
 
-/* bigger, comfier tap targets on touch devices */
 @media (hover: none) and (pointer: coarse) {
     .control-row input,
     .control-row select,
