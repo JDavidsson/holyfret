@@ -49,6 +49,10 @@ body {
     background-attachment: fixed;
     color: var(--ink);
     margin: 0;
+    /* a fixed reading column: the cards stay anchored to the left margin and
+     * stop growing once they are wide enough for the 24-fret board, instead
+     * of stretching across the whole window */
+    max-width: 72rem;
     padding: 1rem clamp(1rem, 4vw, 2.5rem) 3rem;
     -webkit-text-size-adjust: 100%;
 }
@@ -84,10 +88,9 @@ a { color: var(--accent-strong); }
 
 .control-row label > span,
 .section-label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0;
     color: var(--ink-dim);
 }
 
@@ -141,6 +144,31 @@ input[type="checkbox"] { accent-color: var(--accent); }
 /* this build is fixed to the Rosewood board, so hide the theme chooser */
 .advanced label:has(#theme-select) { display: none; }
 
+/* ---- interval / note picks: big, obvious click targets --------------- */
+
+/* each pick is one <label> wrapping its number and the box, so a click
+ * anywhere in the chip toggles it — you never have to hit the little
+ * checkbox exactly. The chip itself also lights up when selected. */
+#selection-checkboxes.control-row { gap: 0.45rem 0.5rem; }
+.interval-checkbox {
+    gap: 0.45rem;
+    padding: 0.35rem 0.65rem;
+    min-height: 2.2rem;
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius-sm);
+    background: var(--field-bg);
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+    transition: border-color .12s, background .12s, color .12s;
+}
+.interval-checkbox:hover { border-color: var(--field-border-hover); }
+.interval-checkbox:has(input:checked) {
+    border-color: var(--accent);
+    background: rgba(217, 139, 63, 0.14);
+    color: var(--accent-strong);
+}
+
 /* ---- buttons ---------------------------------------------------------- */
 
 .board-actions button,
@@ -169,11 +197,11 @@ input[type="checkbox"] { accent-color: var(--accent); }
 
 .advanced { margin: 0 0 1rem; }
 .advanced > summary {
-    display: inline-flex; align-items: center; gap: 0.4rem;
+    display: inline-flex; align-items: center; gap: 0.45rem;
     list-style: none; cursor: pointer; width: fit-content;
-    padding: 0.35rem 0;
-    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em;
-    text-transform: uppercase; color: var(--ink-dim);
+    padding: 0.4rem 0;
+    font-size: 0.92rem; font-weight: 700; letter-spacing: 0;
+    color: var(--ink);
 }
 .advanced > summary::-webkit-details-marker { display: none; }
 .advanced > summary::before {
@@ -233,6 +261,20 @@ input[type="checkbox"] { accent-color: var(--accent); }
 .iv-legend .k { display: inline-flex; align-items: center; gap: 0.4rem; }
 .iv-legend .sw { width: 0.85rem; height: 0.85rem; border-radius: 50%; flex-shrink: 0; }
 
+/* ---- actions card: comment + save / link / collection + zoom --------- */
+
+.actions-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+.actions-panel > * { margin: 0; }
+
 /* ---- comment / footer ------------------------------------------------- */
 
 #comment-details > summary { color: var(--ink-dim); }
@@ -262,5 +304,6 @@ footer { border-top: 1px solid var(--panel-border); padding-top: 1rem; }
     .control-row select,
     .combobox input { min-height: 2.75rem; }
     .board-actions button { min-height: 2.9rem; }
+    .interval-checkbox { min-height: 2.75rem; }
     .marker { width: 1.9rem; height: 1.9rem; }
 }

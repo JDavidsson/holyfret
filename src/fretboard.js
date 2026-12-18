@@ -142,7 +142,15 @@ function renderFretboard(container, neck, opts) {
     for (let f = 1; f < positions; f++) {
         totalRem += fretWidthRem(f);
     }
-    const midRem = 1 + strings; // 1rem board padding + half of strings*2rem
+    /* Single inlay dots sit in the vertical middle of the neck. For an even
+     * string count that midpoint already lands in the gap between the two
+     * centre strings; for an odd count it lands on the middle string, so
+     * nudge it half a row into the adjacent gap — the dots then read as
+     * sitting between strings for any string count, not stuck on one. */
+    let midRem = 1 + strings; // 1rem board padding + half of strings*2rem
+    if (strings % 2 === 1 && strings > 1) {
+        midRem -= 1;
+    }
     const doubleOffset = Math.max(0.8, strings * 0.3);
     for (let f = 1; opts.inlays && f < positions; f++) {
         const width = fretWidthRem(f);
@@ -295,7 +303,10 @@ function drawFretboardCanvas(neck, opts) {
 
     /* inlay dots on the wood (double at 12 and 24) */
     ctx.fillStyle = colors.inlay ?? 'rgba(0, 0, 0, 0.1)';
-    const inlayMid = top + strings * ROW / 2;
+    let inlayMid = top + strings * ROW / 2;
+    if (strings % 2 === 1 && strings > 1) {
+        inlayMid -= ROW / 2; // odd string counts: nudge into the gap (see buildFretboard)
+    }
     const inlayOffset = Math.max(0.8, strings * 0.3) * REM;
     for (const f of opts.inlays ? DOTTED_FRETS : []) {
         if (f >= positions) {
