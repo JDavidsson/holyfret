@@ -160,3 +160,9 @@ const THEMES = {
         inlay: 'rgba(80, 55, 30, 0.25)',        // dark dots on pale maple
     },
 };
+
+/* Reusable from Node build scripts (see note in theory.js); a no-op in the
+ * browser, where `module` is undefined. */
+if (typeof module !== 'undefined' && typeof module.exports !== 'undefined') {
+    module.exports = { INSTRUMENTS, THEMES };
+}

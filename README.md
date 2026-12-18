@@ -22,6 +22,14 @@ I did the first version of this in python many years ago, then mainly focusing o
 
 Any contribution to the project is warmly welcome, requests, feedback, bugs?
 
+The agent-facing files `src/llms.txt` and `src/api/catalog.json` are generated
+from `src/theory.js` and `src/data.js`. After changing the instrument, tuning,
+scale or chord catalog, regenerate and commit them:
+
+```
+node tools/generate-agent-files.js
+```
+
 ## Screenshots
 
 ![Holyfret showing a chord on a bass fretboard](docs/screenshot_bass_1.png)
