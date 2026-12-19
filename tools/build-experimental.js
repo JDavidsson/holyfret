@@ -82,10 +82,18 @@ function transform(html, rel) {
         '$1\n<meta name="robots" content="noindex, nofollow">\n' +
         '<meta name="color-scheme" content="dark">');
 
-    // 4. drop the Simple and Tutorials nav links (dead/duplicate here) with
-    //    their separators
-    html = html.replace(/\s*<a href="(?:\.\.\/)?simple\/index\.html">Simple<\/a>\s*&middot;/g, '');
-    html = html.replace(/\s*<a href="(?:\.\.\/)?index\.html">Tutorials<\/a>\s*&middot;/g, '');
+    // 4. replace the whole top bar with the app's canonical header — the brand
+    //    with its slogan and the Home/Guides/About nav — lifted out of the
+    //    reading column so the menu bar is identical to the app's on every page.
+    const header =
+`<header>
+  <div class="header-bar">
+    <span class="brand"><a class="logo" href="${origUp}index.html">holyfret.com</a> <span class="brand-sep">&mdash;</span> <span class="brand-slogan">Get a grip on the fretboard</span></span>
+    <nav class="sitenav"><a href="${origUp}index.html">Home</a> &middot; <a href="${origUp}guides.html">Guides</a> &middot; <a href="${origUp}about.html">About</a></nav>
+  </div>
+</header>`;
+    html = html.replace(/<main class="lp">\s*<div class="header-bar">[\s\S]*?<\/div>/,
+        header + '\n<main class="lp">');
 
     // 5. recolour the baked diagrams
     html = recolorSvg(html);
