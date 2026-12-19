@@ -30,19 +30,23 @@ scale or chord catalog, regenerate and commit them:
 node tools/generate-agent-files.js
 ```
 
-### Experimental UI
+### Dark theme
 
-`src/experimental/` holds a dark-themed preview of the whole site. Its app
-(`index.html`, `experimental.css`, `experimental.js`) is hand-authored; the
-content pages (About, Guides and the scale/chord guides) are a dark-skinned
-mirror of the public pages, generated from them:
+The site is dark. The app (`src/index.html`) loads `style.css` with
+`experimental.css` layered on top, plus `experimental.js` (which fixes the
+board to Rosewood, colours notes by harmonic function and draws the legend).
+
+The content pages — About, Guides and the scale/chord guide pages — are
+generated in plain light markup (the guide pages by `landing.py`). After
+regenerating them, re-apply the dark theme in place:
 
 ```
-node tools/build-experimental.js
+node tools/skin-dark.js
 ```
 
-Re-run it after adding or editing a public content page. The generated pages
-are marked `noindex` so they don't compete with the live pages in search.
+It layers in `experimental.css`, swaps in the site header and recolours the
+baked fretboard SVGs. It's idempotent, so running it on already-dark pages
+(or twice) changes nothing.
 
 ## Screenshots
 
