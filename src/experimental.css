@@ -164,6 +164,9 @@ input[type="checkbox"] { accent-color: var(--accent); }
     user-select: none;
     transition: border-color .12s, background .12s, color .12s;
 }
+/* the native checkbox carries a user-agent margin that reads as extra space
+ * next to the number — zero it so the chip's own `gap` is the only spacing */
+.interval-checkbox input[type="checkbox"] { margin: 0; }
 .interval-checkbox:hover { border-color: var(--field-border-hover); }
 .interval-checkbox:has(input:checked) {
     border-color: var(--accent);
