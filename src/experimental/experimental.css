@@ -290,7 +290,9 @@ footer { border-top: 1px solid var(--panel-border); padding-top: 1rem; }
 /* the reading column (.lp) and the baked SEO fretboard SVGs are shared
  * with the public site's style.css; here we only recolour them so the
  * whole site reads as one dark theme. */
-.lp { color: var(--ink); }
+/* left-align the reading column under the full-width header (the body padding
+ * is the gutter, so the column's left edge lines up with the menu bar) */
+.lp { color: var(--ink); margin: 1.5rem 0 0; padding: 0; }
 .lp h1, .lp h2 { color: var(--ink); }
 .lp h2 { margin-top: 2.2rem; }
 .lp p { color: var(--ink-dim); }
