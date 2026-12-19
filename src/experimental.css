@@ -153,7 +153,7 @@ input[type="checkbox"] { accent-color: var(--accent); }
 .interval-checkbox {
     display: inline-flex; align-items: center; justify-content: center;
     box-sizing: border-box;
-    gap: 0.4rem;
+    gap: 0.2rem;
     padding: 0.28rem 0.14rem;
     min-height: 1.95rem;
     border: 1px solid var(--field-border);
