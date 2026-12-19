@@ -23,8 +23,8 @@ const state = {
     frets: 24,
     key: 'C',
     useSharps: false,
-    mode: 'notes',                     // 'intervals' | 'notes' | 'both'
-                                       // notes: the cold open reads "C E G", legible without theory
+    mode: 'intervals',                 // 'intervals' | 'notes' | 'both'
+                                       // intervals: the cold open reads "1 3 5" — the core mental model the tool teaches
     intervals: new Set(['1', '3', '5']),
     showAll: false,
     lefty: false,
@@ -1336,6 +1336,19 @@ function rebuildSelectionSection() {
     }
     /* "Show all" lives at the end of this row */
     selectionBox.appendChild(showAllCheckbox.closest('label'));
+
+    /* make every interval/note chip the same width — the widest natural one —
+     * so the row reads as a tidy uniform grid in any display mode. "Show all"
+     * keeps its own (longer) width. */
+    const chips = Array.prototype.filter.call(
+        selectionBox.querySelectorAll('.interval-checkbox'),
+        function (l) { return !l.querySelector('#show-all'); });
+    chips.forEach(function (c) { c.style.width = ''; });
+    let widest = 0;
+    chips.forEach(function (c) { widest = Math.max(widest, c.offsetWidth); });
+    if (widest > 0) {
+        chips.forEach(function (c) { c.style.width = widest + 'px'; });
+    }
 }
 
 function syncSelectionCheckboxes() {
