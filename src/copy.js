@@ -17,7 +17,7 @@ window.COPY = {
       "instrument": "Instrument",
       "tuning": "Tuning",
       "strings": "Strings",
-      "frets": "Frets",
+      "frets": "Number of frets",
       "lefty": "Left-handed",
       "theme": "Theme",
       "key": "Key",

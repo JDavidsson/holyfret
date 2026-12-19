@@ -62,7 +62,7 @@ a { color: var(--accent-strong); }
 /* ---- header ----------------------------------------------------------- */
 
 .header-bar { border-bottom: 1px solid var(--panel-border); align-items: center; }
-.logo { color: var(--ink); letter-spacing: -0.01em; }
+.logo { color: var(--accent-strong); letter-spacing: -0.01em; }
 .sitenav { color: var(--ink-faint); }
 .sitenav a { color: var(--accent-strong); text-decoration: none; }
 .sitenav a:hover { color: var(--accent-strong); text-decoration: underline; }
@@ -149,11 +149,13 @@ input[type="checkbox"] { accent-color: var(--accent); }
 /* each pick is one <label> wrapping its number and the box, so a click
  * anywhere in the chip toggles it — you never have to hit the little
  * checkbox exactly. The chip itself also lights up when selected. */
-#selection-checkboxes.control-row { gap: 0.45rem 0.5rem; }
+#selection-checkboxes.control-row { gap: 0.4rem 0.45rem; }
 .interval-checkbox {
-    gap: 0.45rem;
-    padding: 0.35rem 0.65rem;
-    min-height: 2.2rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    box-sizing: border-box;
+    gap: 0.4rem;
+    padding: 0.28rem 0.55rem;
+    min-height: 1.95rem;
     border: 1px solid var(--field-border);
     border-radius: var(--radius-sm);
     background: var(--field-bg);
@@ -196,21 +198,30 @@ input[type="checkbox"] { accent-color: var(--accent); }
 /* ---- "More options" expander ----------------------------------------- */
 
 .advanced { margin: 0 0 1rem; }
+/* Keep the <summary> itself a plain block — several Chrome/Firefox versions
+ * mis-render a summary set to display:flex/inline-flex (the pseudo-element
+ * arrow shows but the text child collapses). All layout lives on .adv-label. */
 .advanced > summary {
-    display: inline-flex; align-items: center; gap: 0.45rem;
+    display: block;
     list-style: none; cursor: pointer; width: fit-content;
     padding: 0.4rem 0;
-    font-size: 0.92rem; font-weight: 700; letter-spacing: 0;
     color: var(--ink);
 }
 .advanced > summary::-webkit-details-marker { display: none; }
-.advanced > summary::before {
-    content: ""; width: 0.5rem; height: 0.5rem;
+.advanced > summary::marker { content: ""; }
+.adv-label {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.92rem; font-weight: 700; letter-spacing: 0;
+    color: var(--ink);
+}
+.adv-label::before {
+    content: ""; display: inline-block;
+    width: 0.5rem; height: 0.5rem;
     border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
     transform: rotate(-45deg); transition: transform .15s;
 }
-.advanced[open] > summary::before { transform: rotate(45deg); }
-.advanced > summary:hover { color: var(--accent-strong); }
+.advanced[open] > summary .adv-label::before { transform: rotate(45deg); }
+.advanced > summary:hover .adv-label { color: var(--accent-strong); }
 .advanced .control-row { margin-top: 0.7rem; }
 
 /* ---- summary / chips -------------------------------------------------- */
